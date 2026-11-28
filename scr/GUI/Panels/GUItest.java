@@ -6,7 +6,7 @@ import javax.swing.*;
 import gui.Panels.*;
 import EmployeeManager.*;
 
-public class GUItest {
+public class SearchEmployeePanelTest {
 
     public static void main(String[] args) {
 
