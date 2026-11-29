@@ -25,9 +25,10 @@ abstract public class Employee implements Serializable {
     }
 
     public Employee(int ID, String name, String dep, int age, Position po, EmployeeType type) {
-        if (!setID(ID))
-            this.ID = newID();
-        setEmployee(name, dep, age, po, type);
+       // if (!setID(ID))
+            this.ID = ID;
+      
+       setEmployee(name, dep, age, po, type);
     }
 
     private void setEmployee(String name, String depName, int age, Position po, EmployeeType type) {
@@ -62,15 +63,15 @@ abstract public class Employee implements Serializable {
     }
 
     public Boolean setID(int id) {
-        if (EmpIDValidation.validateEmpID(id)) {
+        //if (EmpIDValidation.validateEmpID(id)) {
             this.ID = id;
-            return true;
-        } else {
+           return true;
+        //} else {
 
-            JOptionPane.showMessageDialog(null, "Please enter a valid Employee ID");
+          //  JOptionPane.showMessageDialog(null, "Please enter a valid Employee ID");
 
-            return false;
-        }
+            //return false;
+        //}
 
     }
 

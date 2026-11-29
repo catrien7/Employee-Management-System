@@ -1,10 +1,11 @@
-package gui.Panels;
+package GUI.Panels;
 
 import java.awt.BorderLayout;
 import javax.swing.JPanel;
 
 import EmployeeManager.*;
-import gui.Components.EmployeeTable;
+import GUI.Components.EmployeeTable;
+import HashMap.EmpHashMap;
 
 public class ViewEmployeePanel extends JPanel {
 
@@ -14,7 +15,7 @@ public class ViewEmployeePanel extends JPanel {
     public ViewEmployeePanel(EmployeeManager employeeManager) {
 
         this.employeeManager = employeeManager;
-
+        EmpHashMap.uploadEmployees();
         setLayout(new BorderLayout());
 
         employeeTable = new EmployeeTable();
@@ -24,5 +25,10 @@ public class ViewEmployeePanel extends JPanel {
         );
 
         add(employeeTable, BorderLayout.CENTER);
+    }
+
+    public void updateTable(){
+        employeeTable.clearTable();
+        employeeTable.addEmployees(employeeManager.getAllEmployees());
     }
 }

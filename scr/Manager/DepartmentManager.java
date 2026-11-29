@@ -4,10 +4,12 @@ import Department.Department;
 import Employee.Employee;
 import HashMap.DepHashMap;
 import HashMap.EmpHashMap;
+import Validation.DepNameValidation;
 import FileHandeler.FileHandeler;
 import java.util.ArrayList;
 
 public class DepartmentManager {
+    public static Boolean updateDepsFlag=false;
 
     public DepartmentManager() {
         DepHashMap.uploadDepartments(FileHandeler.LoadDepartments());
@@ -17,9 +19,7 @@ public class DepartmentManager {
     public boolean addDepartment(String name) {
 
         // Check if the department name is valid
-        if (name == null || name.trim().isEmpty()) {
-            return false;
-        }
+        if(!DepNameValidation.isValid(name)) return false;
 
         // Create a new Department object
         Department department = new Department(name);

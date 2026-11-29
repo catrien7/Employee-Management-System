@@ -3,9 +3,11 @@ package EmployeeManager;
 import java.util.Collection;
 
 import Employee.*;
+import FileHandeler.FileHandeler;
 import HashMap.EmpHashMap;
 
 public class EmployeeManager {
+    public static Boolean updateEmpFlag=false;
 
     public Collection<Employee> getAllEmployees() {
         return EmpHashMap.getEmployees().values();
@@ -46,6 +48,7 @@ public class EmployeeManager {
                 }
             }
         return EmpHashMap.addEmp(emp.getID(), emp) == null;
+
     }
 
     // delete emp
@@ -89,8 +92,12 @@ public class EmployeeManager {
             }
         }
         EmpHashMap.getEmployees().put(id, newEmp);
-
         return true;
+    }
+
+    public static void AddEmployee(Employee employee) {
+        EmpHashMap.addEmp(employee.getID(), employee);
+        FileHandeler.SaveEmployees(EmpHashMap.getEmployees());
     }
 
 }

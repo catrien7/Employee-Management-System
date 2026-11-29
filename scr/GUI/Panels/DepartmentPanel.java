@@ -1,8 +1,9 @@
 
-package gui.Panels;
+package GUI.Panels;
 
 import Department.Department;
 import Manager.DepartmentManager;
+import Validation.DepNameValidation;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -11,16 +12,17 @@ import java.awt.*;
 public class DepartmentPanel extends JPanel {
 
     // Connect the GUI to our backend
-    private DepartmentManager departmentManager =
-            new DepartmentManager();
+    private DepartmentManager departmentManager = new DepartmentManager();
 
     // GUI components
     private JTextField departmentNameField;
     private JTable departmentTable;
     private DefaultTableModel tableModel;
+    private UpdateEmployeePanel updatePanel;
 
     // Constructor
-    public DepartmentPanel() {
+    public DepartmentPanel(UpdateEmployeePanel updatePanel) {
+        this.updatePanel=updatePanel;
 
         // Set the main layout
         setLayout(new BorderLayout(10, 10));
@@ -82,7 +84,7 @@ public class DepartmentPanel extends JPanel {
             );
             return;
         }
-
+        
         boolean added = departmentManager.addDepartment(name);
 
         if (added) {
@@ -95,6 +97,8 @@ public class DepartmentPanel extends JPanel {
             departmentNameField.setText("");
 
             loadDepartments();
+            AddEmployeePanel.updateDepartments();
+            updatePanel.loadDepartments();
 
         } else {
 
@@ -106,7 +110,7 @@ public class DepartmentPanel extends JPanel {
     }
 
     // Load all departments into the table
-    private void loadDepartments() {
+    public  void loadDepartments() {
 
         tableModel.setRowCount(0);
 
@@ -162,6 +166,7 @@ public class DepartmentPanel extends JPanel {
                 );
 
                 loadDepartments();
+                AddEmployeePanel.updateDepartments();
 
             } else {
 

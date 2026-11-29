@@ -1,5 +1,5 @@
 
-package gui.Panels;
+package GUI.Panels;
 
 import Employee.Employee;
 import Employee.Position;
@@ -16,10 +16,12 @@ import java.awt.*;
 public class UpdateEmployeePanel extends JPanel {
     private JTable employeeTable;
     private DefaultTableModel employeeTableModel;
+    private static DepartmentManager depManager;
+    private ViewEmployeePanel viewPanel;
+    private DepartmentPanel depPanel;
 
     // Backend connection
-    private DepartmentManager departmentManager =
-            new DepartmentManager();
+    private DepartmentManager departmentManager = new DepartmentManager();
 
     // GUI components
     private JTextField idField;
@@ -59,8 +61,7 @@ public class UpdateEmployeePanel extends JPanel {
         employeeTable = new JTable(employeeTableModel);
 
         employeeTable.setSelectionMode(
-                ListSelectionModel.SINGLE_SELECTION
-        );
+                ListSelectionModel.SINGLE_SELECTION);
         employeeTable.getSelectionModel().addListSelectionListener(event -> {
             if (!event.getValueIsAdjusting() && employeeTable.getSelectedRow() != -1) {
                 int id = (Integer) employeeTableModel.getValueAt(employeeTable.getSelectedRow(), 0);
@@ -144,12 +145,11 @@ public class UpdateEmployeePanel extends JPanel {
     }
 
     // Load departments into the combo box
-    private void loadDepartments() {
+    public  void loadDepartments() {
 
         departmentBox.removeAllItems();
 
-        for (Department department :
-                departmentManager.getAllDepartments()) {
+        for (Department department : departmentManager.getAllDepartments()) {
 
             departmentBox.addItem(department.getName());
         }
@@ -168,46 +168,40 @@ public class UpdateEmployeePanel extends JPanel {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Please enter a valid employee ID."
-            );
+                    "Please enter a valid employee ID.");
         }
     }
 
     private void loadEmployeeById(int id) {
-            selectedEmployee = EmpHashMap.IDsearch(id);
+        selectedEmployee = EmpHashMap.IDsearch(id);
 
-            if (selectedEmployee == null) {
+        if (selectedEmployee == null) {
 
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Employee not found."
-                );
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Employee not found.");
 
-                setFieldsEnabled(false);
+            setFieldsEnabled(false);
 
-                return;
-            }
+            return;
+        }
 
-            // Display employee information
-            nameField.setText(selectedEmployee.getName());
+        // Display employee information
+        nameField.setText(selectedEmployee.getName());
 
-            ageField.setText(
-                    String.valueOf(selectedEmployee.getAge())
-            );
+        ageField.setText(
+                String.valueOf(selectedEmployee.getAge()));
 
-            departmentBox.setSelectedItem(
-                    selectedEmployee.getDep() == null ? null : selectedEmployee.getDep().getName()
-            );
+        departmentBox.setSelectedItem(
+                selectedEmployee.getDep() == null ? null : selectedEmployee.getDep().getName());
 
-            positionBox.setSelectedItem(
-                    selectedEmployee.getPo()
-            );
+        positionBox.setSelectedItem(
+                selectedEmployee.getPo());
 
-            typeLabel.setText(
-                    selectedEmployee.getType().toString()
-            );
+        typeLabel.setText(
+                selectedEmployee.getType().toString());
 
-            setFieldsEnabled(true);
+        setFieldsEnabled(true);
     }
 
     // Update employee information
@@ -220,8 +214,7 @@ public class UpdateEmployeePanel extends JPanel {
 
         String name = nameField.getText().trim();
 
-        String department =
-                (String) departmentBox.getSelectedItem();
+        String department = (String) departmentBox.getSelectedItem();
 
         try {
 
@@ -231,8 +224,7 @@ public class UpdateEmployeePanel extends JPanel {
 
                 JOptionPane.showMessageDialog(
                         this,
-                        "Please enter valid employee information."
-                );
+                        "Please enter valid employee information.");
 
                 return;
             }
@@ -242,8 +234,7 @@ public class UpdateEmployeePanel extends JPanel {
 
                 JOptionPane.showMessageDialog(
                         this,
-                        "Invalid employee name."
-                );
+                        "Invalid employee name.");
 
                 return;
             }
@@ -253,15 +244,15 @@ public class UpdateEmployeePanel extends JPanel {
 
                 JOptionPane.showMessageDialog(
                         this,
-                        "Invalid department."
-                );
+                        "Invalid department.");
 
                 return;
             }
 
             Department oldDepartment = selectedEmployee.getDep();
             if (oldDepartment != newDepartment) {
-                if (oldDepartment != null) oldDepartment.removeEmployee(selectedEmployee.getID());
+                if (oldDepartment != null)
+                    oldDepartment.removeEmployee(selectedEmployee.getID());
                 newDepartment.addEmployee(selectedEmployee);
                 selectedEmployee.setDep(newDepartment);
             }
@@ -270,8 +261,7 @@ public class UpdateEmployeePanel extends JPanel {
             selectedEmployee.setAge(age);
 
             selectedEmployee.setPo(
-                    (Position) positionBox.getSelectedItem()
-            );
+                    (Position) positionBox.getSelectedItem());
 
             FileHandeler.SaveEmployees(EmpHashMap.getEmployees());
             departmentManager.saveDepartments();
@@ -279,15 +269,13 @@ public class UpdateEmployeePanel extends JPanel {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Employee updated successfully!"
-            );
+                    "Employee updated successfully!");
 
         } catch (NumberFormatException ex) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Age must be a valid number."
-            );
+                    "Age must be a valid number.");
         }
     }
 
@@ -304,8 +292,7 @@ public class UpdateEmployeePanel extends JPanel {
                 "Are you sure you want to delete employee "
                         + selectedEmployee.getName() + "?",
                 "Confirm Deletion",
-                JOptionPane.YES_NO_OPTION
-        );
+                JOptionPane.YES_NO_OPTION);
 
         if (choice == JOptionPane.YES_OPTION) {
             if (selectedEmployee.getDep() != null) {
@@ -317,8 +304,7 @@ public class UpdateEmployeePanel extends JPanel {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Employee deleted successfully!"
-            );
+                    "Employee deleted successfully!");
 
             selectedEmployee = null;
 
@@ -344,13 +330,13 @@ public class UpdateEmployeePanel extends JPanel {
         positionBox.setEnabled(enabled);
 
     }
+
     // Refresh employee table
     private void refreshEmployeeTable() {
 
         employeeTableModel.setRowCount(0);
 
-        ArrayList<Employee> employees =
-                EmpHashMap.getAllEmployees();
+        ArrayList<Employee> employees = EmpHashMap.getAllEmployees();
 
         for (Employee employee : employees) {
 

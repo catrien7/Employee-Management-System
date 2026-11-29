@@ -1,5 +1,5 @@
 package HashMap;
-
+import FileHandeler.FileHandeler;
 import java.util.ArrayList;
 import java.util.HashMap;
 import Employee.Employee;
@@ -35,15 +35,16 @@ public abstract class EmpHashMap {
         return new ArrayList<>(employees.values());
     }
     
-    public static void uploadEmployees(HashMap<Integer, Employee> loadedEmployees) {
+    public static void uploadEmployees() {
+        HashMap<Integer, Employee> loadedEmployees=FileHandeler.LoadEmployees();
         if (loadedEmployees == null)
             return;
         employees.putAll(loadedEmployees);
         for (Integer id : employees.keySet()) {
-            if (id > 1000 && (id - 1000) > Employee.getNoOfEmployee()) {
-                Employee.setNoOfEmployee(id - 1000);
-            }
-        }
+             if (id > 1000 && (id - 1000) > Employee.getNoOfEmployee()) {
+                 Employee.setNoOfEmployee(id - 1000);
+             }
+         }
     }
 
 }

@@ -1,12 +1,11 @@
 
-package gui.Components;
-
-import java.awt.BorderLayout;
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
+package GUI.Components;
 
 import Employee.Employee;
+import java.awt.BorderLayout;
 import java.util.Collection;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
 public class EmployeeTable extends JPanel {
 

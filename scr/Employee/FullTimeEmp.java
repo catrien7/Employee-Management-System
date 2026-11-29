@@ -9,7 +9,7 @@ public class FullTimeEmp extends Employee {
 
     public FullTimeEmp(String name, String dep, int age, Position po, int basic, int bonus) {
         super(name, dep, age, po, EmployeeType.full);
-        if (SalaryValidation.ValidataSalary(basic))
+        if (SalaryValidation.ValidateSalary(basic))
             basicSalary = basic;
 
         if (SalaryValidation.ValidateBonus(bonus))
@@ -19,7 +19,7 @@ public class FullTimeEmp extends Employee {
 
     public FullTimeEmp(int id, String name, String dep, int age, Position po, int basic, int bonus) {
         super(id, name, dep, age, po, EmployeeType.full);
-        if (SalaryValidation.ValidataSalary(basic))
+        if (SalaryValidation.ValidateSalary(basic))
             basicSalary = basic;
 
         if (SalaryValidation.ValidateBonus(bonus))
